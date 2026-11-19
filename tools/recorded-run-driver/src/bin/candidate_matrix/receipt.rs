@@ -1,5 +1,6 @@
 //! Receipt validation only; owner values remain opaque JSON.
 use serde_json::Value;
+use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub const ROLES: [&str; 3] = ["protocol", "studio", "observability"];
@@ -16,6 +17,19 @@ const PROJECTION: [&str; 11] = [
     "provenance",
     "completeness",
 ];
+
+/// Bind the exact conformance bytes read by the matrix to the reviewed inventory.
+/// A post-read inventory recheck cannot exclude a temporary verdict-only swap.
+pub fn verify_conformance_inventory_bytes(bytes: &[u8], pins: &Value) -> Result<(), String> {
+    let expected = pins["conformance.json"]
+        .as_str()
+        .ok_or("missing conformance inventory pin")?;
+    let observed = format!("{:x}", Sha256::digest(bytes));
+    if observed != expected {
+        return Err("conformance inventory bytes changed".into());
+    }
+    Ok(())
+}
 
 pub fn expectations(document: &Value) -> Result<BTreeMap<String, bool>, String> {
     let cases = document["cases"]
@@ -220,4 +234,34 @@ pub fn validate(reports: &[Value], expected: &BTreeMap<String, bool>) -> Vec<Str
         }
     }
     findings
+}
+
+#[cfg(test)]
+mod pinned_conformance_tests {
+    use super::verify_conformance_inventory_bytes;
+    use serde_json::json;
+    use sha2::{Digest, Sha256};
+
+    #[test]
+    fn verdict_only_swap_is_rejected_at_read_time() {
+        let reviewed = br#"{"cases":[{"path":"good.zip","valid":true}]}"#;
+        let altered = br#"{"cases":[{"path":"good.zip","valid":false}]}"#;
+        let pins = json!({"conformance.json": format!("{:x}", Sha256::digest(reviewed))});
+        assert!(verify_conformance_inventory_bytes(reviewed, &pins).is_ok());
+        assert!(verify_conformance_inventory_bytes(altered, &pins).is_err());
+    }
+
+    #[test]
+    fn semantic_equivalence_does_not_override_byte_identity() {
+        let reviewed = br#"{"cases":[]}"#;
+        let rewritten = br#"{ "cases": [] }"#;
+        let pins = json!({"conformance.json": format!("{:x}", Sha256::digest(reviewed))});
+        assert!(verify_conformance_inventory_bytes(reviewed, &pins).is_ok());
+        assert!(verify_conformance_inventory_bytes(rewritten, &pins).is_err());
+    }
+
+    #[test]
+    fn absent_pin_cannot_admit_conformance_bytes() {
+        assert!(verify_conformance_inventory_bytes(b"{}", &json!({})).is_err());
+    }
 }

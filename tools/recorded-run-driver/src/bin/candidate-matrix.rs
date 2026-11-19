@@ -188,10 +188,9 @@ fn main() -> Result<()> {
     if pins.get("conformance.json").is_none() {
         return Err("conformance inventory is not checksum verified".into());
     }
-    let conformance = decode_document(&read_bounded(
-        &artifact.join("conformance.json"),
-        REPORT_LIMIT,
-    )?)?;
+    let conformance_bytes = read_bounded(&artifact.join("conformance.json"), REPORT_LIMIT)?;
+    receipt::verify_conformance_inventory_bytes(&conformance_bytes, &pins)?;
+    let conformance = decode_document(&conformance_bytes)?;
     let mut expected = receipt::expectations_pinned(&conformance, &pins)?;
     fs::create_dir(&args[3])?;
     let out = fs::canonicalize(&args[3])?;
