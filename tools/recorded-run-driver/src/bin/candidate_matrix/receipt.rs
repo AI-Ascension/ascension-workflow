@@ -262,7 +262,7 @@ mod pinned_conformance_tests {
 
     #[test]
     fn bridge_consumes_reviewed_case_snapshot_not_mutable_artifact() {
-        let bridge = super::super::BRIDGE;
+        let bridge = include_str!("../candidate-matrix.rs");
         assert!(bridge.contains("readFileSync(resolve(out,'reviewed-conformance.json'))"));
         assert!(!bridge.contains("readFileSync(resolve(artifact,'conformance.json'))"));
     }
