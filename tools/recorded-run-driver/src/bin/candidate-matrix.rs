@@ -22,7 +22,7 @@ import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 const [role,protocol,studio,obs,out,provided]=process.argv.slice(1);
 const artifact=resolve(protocol,'artifacts/recorded-run-bundle-v1-candidate3');
-const cases=provided?[{path:'provided.zip',valid:true}]:JSON.parse(readFileSync(resolve(artifact,'conformance.json'))).cases;
+const cases=provided?[{path:'provided.zip',valid:true}]:JSON.parse(readFileSync(resolve(out,'reviewed-conformance.json'))).cases;
 const load=p=>import(pathToFileURL(p).href);
 const record=r=>({key:r.key??`${r.source.stream}:${r.source.record_ordinal}:${r.source.subrecord_ordinal}`,
  stream:r.source?.stream??r.stream,ordinal:r.source?.record_ordinal??r.ordinal,
@@ -194,6 +194,7 @@ fn main() -> Result<()> {
     let mut expected = receipt::expectations_pinned(&conformance, &pins)?;
     fs::create_dir(&args[3])?;
     let out = fs::canonicalize(&args[3])?;
+    fs::write(out.join("reviewed-conformance.json"), &conformance_bytes)?;
     let provided = if args.len() == 5 {
         let input = fs::canonicalize(&args[4])?;
         if !input.is_file() || fs::metadata(&input)?.len() > 16 * 1024 * 1024 {
@@ -258,8 +259,11 @@ fn main() -> Result<()> {
     if before != after {
         findings.push("owner_source_changed_during_run".to_owned());
     }
-    if verify_inventory(&artifact)? != pins {
-        return Err("contract changed during stages".into());
+    if verify_inventory(&artifact)? != pins
+        || hash(&out.join("reviewed-conformance.json"))?
+            != pins["conformance.json"].as_str().ok_or("missing reviewed pin")?
+    {
+        return Err("contract or reviewed case snapshot changed during stages".into());
     }
     findings.extend(receipt::validate(&reports, &expected));
     let passed = if provided.is_some() {

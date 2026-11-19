@@ -261,6 +261,13 @@ mod pinned_conformance_tests {
     }
 
     #[test]
+    fn bridge_consumes_reviewed_case_snapshot_not_mutable_artifact() {
+        let bridge = super::super::BRIDGE;
+        assert!(bridge.contains("readFileSync(resolve(out,'reviewed-conformance.json'))"));
+        assert!(!bridge.contains("readFileSync(resolve(artifact,'conformance.json'))"));
+    }
+
+    #[test]
     fn absent_pin_cannot_admit_conformance_bytes() {
         assert!(verify_conformance_inventory_bytes(b"{}", &json!({})).is_err());
     }
