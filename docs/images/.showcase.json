@@ -1,0 +1,139 @@
+{
+ "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
+ "evidence": {
+  "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
+  "inputs": {
+   "description": "Phase 1 workflow catalog, conformance, and integration delivery; runtime owned by sts2-harness.",
+   "icon_sha256": "1bc43bbec7bcfc652d47f8fed25beecb37529ddb153845f6c2d471f432e060ac",
+   "language": "Rust",
+   "license": "MIT",
+   "override_sha256": null,
+   "owner": "AI-Ascension",
+   "repo": "ascension-workflow",
+   "topics": [
+    "ai-ascension",
+    "conformance",
+    "json-schema",
+    "rust",
+    "slay-the-spire-2",
+    "workflow"
+   ],
+   "type": "dataset",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "88f2cfcf3b5c2af1e3fb66f890a11ecdec0da7d1dbd199dd752e6885c4ea0674"
+   },
+   "docs/images/banner.png": {
+    "sha256": "93e1b3cd932a571aeba58489f21fa4fc0aee01d84539066ea369412d1e806435"
+   },
+   "docs/images/card.svg": {
+    "sha256": "a39640c34e54199bb0800a860fe8158fa02a571f2d8310947e91df6e78dd8042"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "f0ffd2cdd9cc96b247b58096a8dbcb27500429b79ff203fe48e19e7d81b5b189",
+ "inputs": {
+  "description": "Phase 1 workflow catalog, conformance, and integration delivery; runtime owned by sts2-harness.",
+  "icon_sha256": "1bc43bbec7bcfc652d47f8fed25beecb37529ddb153845f6c2d471f432e060ac",
+  "language": "Rust",
+  "license": "MIT",
+  "override_sha256": null,
+  "owner": "AI-Ascension",
+  "repo": "ascension-workflow",
+  "topics": [
+   "ai-ascension",
+   "conformance",
+   "json-schema",
+   "rust",
+   "slay-the-spire-2",
+   "workflow"
+  ],
+  "type": "dataset",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 42539,
+   "chips": [
+    {
+     "box": [
+      520,
+      240.4,
+      72.2,
+      38
+     ],
+     "kind": "key",
+     "source": "cli",
+     "text": "Rust"
+    },
+    {
+     "box": [
+      604.2,
+      240.4,
+      122.8,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Runbooks"
+    },
+    {
+     "box": [
+      739.1,
+      240.4,
+      80.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Tests"
+    }
+   ],
+   "fingerprint": "f0ffd2cdd9cc96b247b58096a8dbcb27500429b79ff203fe48e19e7d81b5b189",
+   "icon_source": "cli",
+   "px": [
+    1280,
+    360
+   ],
+   "repository_id": 1363224464,
+   "scale": 1,
+   "sha256": "93e1b3cd932a571aeba58489f21fa4fc0aee01d84539066ea369412d1e806435"
+  },
+  "card.svg": {
+   "bytes": 26733,
+   "fingerprint": "f0ffd2cdd9cc96b247b58096a8dbcb27500429b79ff203fe48e19e7d81b5b189",
+   "repository_id": 1363224464,
+   "sha256": "a39640c34e54199bb0800a860fe8158fa02a571f2d8310947e91df6e78dd8042"
+  }
+ },
+ "provenance": {
+  "fingerprint": "f0ffd2cdd9cc96b247b58096a8dbcb27500429b79ff203fe48e19e7d81b5b189",
+  "first_run_at": "2026-11-30T14:27:21Z",
+  "last_changed_at": "2026-11-30T14:27:21Z",
+  "last_run_at": "2026-11-30T14:27:21Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "AI-Ascension/ascension-workflow",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
